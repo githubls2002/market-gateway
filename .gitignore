@@ -1,0 +1,9 @@
+/target/
+/runtime/
+/runtime-*/
+/.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
