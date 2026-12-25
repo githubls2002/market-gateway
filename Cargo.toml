@@ -1,0 +1,29 @@
+[package]
+name = "market-gateway"
+version = "0.6.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dotenvy = "0.15"
+getrandom = "0.4"
+indexmap = "2"
+parking_lot = "0.12"
+parquet = { version = "57", default-features = false, features = ["zstd"] }
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+rust_decimal = { version = "1", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+subtle = "2"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "process", "sync", "time", "signal"] }
+tower-http = { version = "0.6", features = ["cors"] }
+tqsdk-rs = { git = "https://github.com/pseudocodes/tqsdk-rs.git", rev = "5256cc1bb3bd228015f897ea71156f33f9108dc4" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tower = { version = "0.5", features = ["util"] }

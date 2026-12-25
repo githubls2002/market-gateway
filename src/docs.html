@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期货与期权行情网关 · 接口文档</title>
+<style>
+  body { font: 15px/1.65 system-ui,sans-serif; margin: 4vh auto; padding: 0 5vw; max-width: 980px; color: #142135 }
+  h1 { font-size: 25px; margin: 0 }
+  nav { display: flex; gap: 24px; margin-bottom: 26px }
+  a { color: #1958ac }
+  details { border-top: 1px solid #dbe2ed; padding: 14px 0 }
+  summary { cursor: pointer; display: grid; grid-template-columns: 60px minmax(0,1fr) auto; gap: 10px }
+  code { overflow-wrap:anywhere }
+  b { color: #056957 }
+  pre { padding: 16px; background: #f6f8fc; border-radius: 6px; overflow: auto }
+  @media(max-width:600px) { summary {grid-template-columns:50px minmax(0,1fr)} span { grid-column:2 } }
+</style>
+<h1>期货与期权行情网关</h1>
+<nav><a href="/health">连接状态</a><a href="/openapi.json">OpenAPI JSON</a></nav>
+<main></main>
+<script>
+  const main = document.querySelector("main");
+  function append(parent, tag, value) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  fetch("/openapi.json").then(r => r.json()).then(spec => {
+    for (const [path, methods] of Object.entries(spec.paths)) {
+      for (const [method, operation] of Object.entries(methods)) {
+        const detail = append(main, "details", "");
+        const title = append(detail, "summary", "");
+        append(title, "b", method.toUpperCase());
+        append(title, "code", path);
+        append(title, "span", operation.summary);
+        append(detail, "pre", JSON.stringify(operation, null, 2));
+      }
+    }
+  }).catch(() => {main.textContent = "读取接口文档失败"});
+</script>
+</html>

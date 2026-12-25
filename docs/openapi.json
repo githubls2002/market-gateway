@@ -1,0 +1,4044 @@
+{
+  "components": {
+    "securitySchemes": {
+      "gatewayKey": {
+        "in": "header",
+        "name": "X-Gateway-Key",
+        "type": "apiKey",
+        "description": "仅在网关配置了 GATEWAY_API_KEY 时需要。"
+      }
+    },
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "health": {
+            "type": "string"
+          },
+          "docs": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "health",
+          "docs"
+        ]
+      },
+      "Environment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "openctp-sim",
+              "openctp-724",
+              "live"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "realtime",
+              "replay"
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "功能开关。账户是否就绪另查 state。"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "enabled"
+        ]
+      },
+      "Front": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "line",
+          "address"
+        ]
+      },
+      "Provider": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "baocheng",
+              "ctp",
+              "tqsdk",
+              "simnow"
+            ]
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "supportsQuotes": {
+            "type": "boolean"
+          },
+          "supportsCandles": {
+            "type": "boolean"
+          },
+          "supportsHistory": {
+            "type": "boolean"
+          },
+          "supportsDepth": {
+            "type": "boolean"
+          },
+          "supportsTrades": {
+            "type": "boolean"
+          },
+          "supportsSignals": {
+            "type": "boolean"
+          },
+          "supportsContracts": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "contractCount": {
+            "type": "integer"
+          },
+          "catalogSource": {
+            "type": "string"
+          },
+          "catalogUpdatedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "historySource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recentLimit": {
+            "type": "integer"
+          },
+          "rangeDownload": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null 表示权限尚未确认"
+          },
+          "subscribed": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "quoteCount": {
+            "type": "integer"
+          },
+          "fronts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "brokerId": {
+            "type": "string"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Front"
+            }
+          },
+          "activeFront": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Front"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "fiveLevelCount": {
+            "type": "integer"
+          },
+          "supportsOptions": {
+            "type": "boolean"
+          },
+          "optionCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "source",
+          "connected",
+          "message",
+          "supportsQuotes",
+          "supportsCandles",
+          "supportsHistory",
+          "supportsDepth",
+          "supportsTrades",
+          "supportsSignals",
+          "supportsContracts",
+          "updatedAt",
+          "contractCount",
+          "catalogSource",
+          "catalogUpdatedAt",
+          "historySource"
+        ]
+      },
+      "Combined": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto"
+            ]
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "supportsQuotes": {
+            "type": "boolean"
+          },
+          "supportsCandles": {
+            "type": "boolean"
+          },
+          "supportsHistory": {
+            "type": "boolean"
+          },
+          "supportsDepth": {
+            "type": "boolean"
+          },
+          "supportsTrades": {
+            "type": "boolean"
+          },
+          "supportsSignals": {
+            "type": "boolean"
+          },
+          "supportsContracts": {
+            "type": "boolean"
+          },
+          "onlineSources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "baocheng": {
+                "$ref": "#/components/schemas/Provider"
+              },
+              "ctp": {
+                "$ref": "#/components/schemas/Provider"
+              },
+              "tqsdk": {
+                "$ref": "#/components/schemas/Provider"
+              },
+              "simnow": {
+                "$ref": "#/components/schemas/Provider"
+              }
+            },
+            "required": [
+              "baocheng",
+              "ctp",
+              "tqsdk",
+              "simnow"
+            ]
+          },
+          "availableDepth": {
+            "type": "boolean"
+          },
+          "availableHistory": {
+            "type": "boolean"
+          },
+          "supportsOptions": {
+            "type": "boolean"
+          },
+          "optionCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "source",
+          "connected",
+          "message",
+          "supportsQuotes",
+          "supportsCandles",
+          "supportsHistory",
+          "supportsDepth",
+          "supportsTrades",
+          "supportsSignals",
+          "supportsContracts",
+          "onlineSources",
+          "sources",
+          "availableDepth",
+          "availableHistory"
+        ]
+      },
+      "Status": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Combined"
+          },
+          {
+            "$ref": "#/components/schemas/Provider"
+          }
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "rust"
+            ]
+          },
+          "simulation": {
+            "type": "string",
+            "enum": [
+              "openctp-sim"
+            ]
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "至少有一个实时行情源在线"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Provider"
+            }
+          },
+          "combined": {
+            "$ref": "#/components/schemas/Combined"
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Environment"
+            }
+          }
+        },
+        "required": [
+          "service",
+          "version",
+          "runtime",
+          "simulation",
+          "ready",
+          "sources",
+          "combined",
+          "environments"
+        ]
+      },
+      "Contract": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "报单沿用该规范代码"
+          },
+          "tqSymbol": {
+            "type": "string",
+            "description": "CTP 目录为空字符串"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string",
+            "description": "交易所中文名"
+          },
+          "exchangeCode": {
+            "type": "string"
+          },
+          "productId": {
+            "type": "string"
+          },
+          "priceTick": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "priceDecimals": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "volumeMultiple": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "deliveryYear": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "deliveryMonth": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "expiresAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "expired": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "tradingTimeDay": {
+            "type": "array",
+            "description": "每项是开始和结束时刻，按上海时间表示",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "tradingTimeNight": {
+            "type": "array",
+            "description": "每项是开始和结束时刻，按上海时间表示",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "upperLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lowerLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "displayCode": {
+            "type": "string"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionSpec"
+          }
+        },
+        "required": [
+          "symbol",
+          "tqSymbol",
+          "name",
+          "exchange",
+          "exchangeCode",
+          "productId",
+          "priceTick",
+          "priceDecimals",
+          "volumeMultiple",
+          "deliveryYear",
+          "deliveryMonth",
+          "expiresAt",
+          "expired",
+          "isFavorite",
+          "tradingTimeDay",
+          "tradingTimeNight",
+          "upperLimit",
+          "lowerLimit"
+        ]
+      },
+      "Contracts": {
+        "type": "object",
+        "properties": {
+          "contracts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contract"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "contracts",
+          "total",
+          "offset",
+          "limit",
+          "hasMore",
+          "status"
+        ]
+      },
+      "Level": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "price",
+          "volume"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "lastPrice": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "期权暂无成交时可为空。"
+          },
+          "previousClose": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "previousSettlement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "changePercent": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "highPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lowPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "upperLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lowerLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openInterestChange": {
+            "type": "number"
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            }
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            }
+          },
+          "updatedAt": {
+            "type": "integer",
+            "description": "行情时间，毫秒"
+          },
+          "priceDecimals": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "isStale": {
+            "type": "boolean"
+          },
+          "fiveLevels": {
+            "type": "boolean"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "tradingDay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "feedEpoch": {
+            "type": "integer",
+            "description": "本次行情连接代次"
+          },
+          "quoteSource": {
+            "type": "string"
+          },
+          "bookUpdatedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "asksSources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bidsSources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionSpec"
+          }
+        },
+        "required": [
+          "symbol",
+          "name",
+          "exchange",
+          "lastPrice",
+          "previousClose",
+          "previousSettlement",
+          "changePercent",
+          "openPrice",
+          "highPrice",
+          "lowPrice",
+          "volume",
+          "upperLimit",
+          "lowerLimit",
+          "openInterestChange",
+          "asks",
+          "bids",
+          "updatedAt",
+          "priceDecimals",
+          "isStale",
+          "fiveLevels",
+          "isFavorite",
+          "tradingDay",
+          "feedEpoch"
+        ]
+      },
+      "QuotePage": {
+        "type": "object",
+        "properties": {
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "quotes",
+          "status"
+        ]
+      },
+      "OneQuote": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "quote",
+          "status"
+        ]
+      },
+      "ReplayQuote": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "lastPrice": {
+            "type": "number"
+          },
+          "previousClose": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "previousSettlement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "changePercent": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "highPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lowPrice": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "upperLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lowerLimit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openInterestChange": {
+            "type": "number"
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            }
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            }
+          },
+          "updatedAt": {
+            "type": "integer",
+            "description": "行情时间，毫秒"
+          },
+          "priceDecimals": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "isStale": {
+            "type": "boolean"
+          },
+          "fiveLevels": {
+            "type": "boolean"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "tradingDay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "openctp-724"
+            ]
+          },
+          "exchangeCode": {
+            "type": "string"
+          },
+          "priceTick": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "replayTime": {
+            "type": "integer",
+            "description": "原始历史时钟"
+          },
+          "receivedAt": {
+            "type": "integer",
+            "description": "回放报单用这个值作为 quoteTime"
+          }
+        },
+        "required": [
+          "symbol",
+          "name",
+          "exchange",
+          "lastPrice",
+          "previousClose",
+          "previousSettlement",
+          "changePercent",
+          "openPrice",
+          "highPrice",
+          "lowPrice",
+          "volume",
+          "upperLimit",
+          "lowerLimit",
+          "openInterestChange",
+          "asks",
+          "bids",
+          "updatedAt",
+          "priceDecimals",
+          "isStale",
+          "fiveLevels",
+          "isFavorite",
+          "tradingDay",
+          "source",
+          "exchangeCode",
+          "priceTick",
+          "replayTime",
+          "receivedAt"
+        ]
+      },
+      "ReplayPage": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "openctp-724"
+            ]
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "errorCode": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "selected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "serverTime": {
+            "type": "integer"
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayQuote"
+            }
+          }
+        },
+        "required": [
+          "environment",
+          "connected",
+          "errorCode",
+          "selected",
+          "serverTime",
+          "quotes"
+        ]
+      },
+      "MarketTrade": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "integer"
+          },
+          "price": {
+            "type": "number"
+          },
+          "volume": {
+            "type": "integer",
+            "description": "行情增量手数"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "doubleOpen",
+              "doubleClose",
+              "longOpen",
+              "shortOpen",
+              "longClose",
+              "shortClose",
+              "longTransfer",
+              "shortTransfer",
+              "unknown"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "自动模式选中的实际来源"
+          }
+        },
+        "required": [
+          "time",
+          "price",
+          "volume",
+          "nature"
+        ]
+      },
+      "Trades": {
+        "type": "object",
+        "properties": {
+          "trades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketTrade"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "trades",
+          "status"
+        ]
+      },
+      "Candle": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "integer",
+            "description": "起始毫秒时间"
+          },
+          "barId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tradingDay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "open": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "close": {
+            "type": "number"
+          },
+          "volume": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "time",
+          "barId",
+          "tradingDay",
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume"
+        ]
+      },
+      "Candles": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "minute1",
+              "minute5",
+              "minute15",
+              "daily"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "start": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "end": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "candles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Candle"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextEnd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "下一页的 end 参数"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "liveOnly",
+              "recent",
+              "range",
+              "partial",
+              "cache"
+            ]
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tqSymbol": {
+            "type": "string"
+          },
+          "availableStart": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "availableEnd": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gapCount": {
+            "type": "integer"
+          },
+          "dataVersion": {
+            "type": "string"
+          },
+          "fetchedAt": {
+            "type": "integer"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol",
+          "source",
+          "period",
+          "limit",
+          "start",
+          "end",
+          "count",
+          "candles",
+          "hasMore",
+          "nextEnd",
+          "coverage",
+          "complete",
+          "status"
+        ]
+      },
+      "Signal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "priceCross",
+              "volumeBreakout",
+              "maCross",
+              "breakout20"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "minute1",
+              "minute5",
+              "minute15",
+              "daily"
+            ]
+          },
+          "barTime": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "integer"
+          },
+          "price": {
+            "type": "number"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "long",
+              "short"
+            ]
+          },
+          "live": {
+            "type": "boolean",
+            "description": "仅为真时可作为即时提醒"
+          }
+        },
+        "required": [
+          "id",
+          "symbol",
+          "exchange",
+          "name",
+          "strategy",
+          "period",
+          "barTime",
+          "time",
+          "price",
+          "side",
+          "live"
+        ]
+      },
+      "Signals": {
+        "type": "object",
+        "properties": {
+          "signals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            }
+          },
+          "cursor": {
+            "type": "integer",
+            "description": "下一页的 after 参数"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "cursorReset": {
+            "type": "boolean",
+            "description": "为真时按 id 静默合并历史"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "covered": {
+            "type": "integer"
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "signals",
+          "cursor",
+          "hasMore",
+          "cursorReset",
+          "total",
+          "covered",
+          "coverage",
+          "message",
+          "status"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "Balance": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Available": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "CurrMargin": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "PositionProfit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "CloseProfit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "Commission": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Position": {
+        "type": "object",
+        "properties": {
+          "instrument": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "long",
+              "short"
+            ]
+          },
+          "volume": {
+            "type": "integer"
+          },
+          "today": {
+            "type": "integer"
+          },
+          "yesterday": {
+            "type": "integer"
+          },
+          "frozen": {
+            "type": "integer"
+          },
+          "profit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "margin": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "speculative": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instrument",
+          "exchange",
+          "side",
+          "volume",
+          "today",
+          "yesterday",
+          "frozen",
+          "profit",
+          "margin",
+          "speculative"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "撤单使用这个完整字符串"
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "offset": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closeToday",
+              "closeYesterday",
+              "close",
+              "other"
+            ]
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filled": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "unknown",
+              "working",
+              "waiting",
+              "partial",
+              "partialCanceled",
+              "filled",
+              "canceled",
+              "rejected"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "systemId": {
+            "type": "string"
+          },
+          "cancelable": {
+            "type": "boolean"
+          },
+          "canceling": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "instrument",
+          "exchange",
+          "side",
+          "offset",
+          "price",
+          "volume",
+          "time",
+          "clientId",
+          "filled",
+          "status",
+          "message",
+          "systemId",
+          "cancelable",
+          "canceling"
+        ]
+      },
+      "AccountTrade": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "offset": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closeToday",
+              "closeYesterday",
+              "close",
+              "other"
+            ]
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string",
+            "description": "报单引用"
+          }
+        },
+        "required": [
+          "id",
+          "instrument",
+          "exchange",
+          "side",
+          "offset",
+          "price",
+          "volume",
+          "time",
+          "date",
+          "ref"
+        ]
+      },
+      "UnresolvedAction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "place",
+              "cancel"
+            ]
+          }
+        },
+        "required": [
+          "clientId",
+          "orderId",
+          "action"
+        ]
+      },
+      "State": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "openctp-sim",
+              "openctp-724"
+            ]
+          },
+          "accountLabel": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "connecting",
+              "login",
+              "confirm",
+              "syncing",
+              "ready",
+              "reconnecting",
+              "failed"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer",
+            "description": "重连后使用新值"
+          },
+          "tradingDay": {
+            "type": "string"
+          },
+          "canPlace": {
+            "type": "boolean",
+            "description": "为真仍须进行单笔校验"
+          },
+          "instrumentSource": {
+            "type": "string",
+            "enum": [
+              "openctp"
+            ]
+          },
+          "instrumentCount": {
+            "type": "integer"
+          },
+          "pendingMargin": {
+            "type": "number"
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            }
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          },
+          "trades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountTrade"
+            }
+          },
+          "unresolvedActions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnresolvedAction"
+            }
+          }
+        },
+        "required": [
+          "environment",
+          "accountLabel",
+          "phase",
+          "message",
+          "warning",
+          "generation",
+          "tradingDay",
+          "canPlace",
+          "instrumentSource",
+          "instrumentCount",
+          "pendingMargin",
+          "account",
+          "positions",
+          "orders",
+          "trades",
+          "unresolvedActions"
+        ]
+      },
+      "LoginResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/State"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "token": {
+                "type": "string",
+                "description": "仅登录响应提供",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "token"
+            ]
+          }
+        ]
+      },
+      "Logout": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": [
+              "offline"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "openctp-sim",
+              "openctp-724"
+            ]
+          }
+        },
+        "required": [
+          "phase",
+          "environment"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "availableStart": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "availableEnd": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "message"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "detail"
+        ]
+      },
+      "OpenAPI": {
+        "type": "object",
+        "properties": {
+          "openapi": {
+            "type": "string"
+          },
+          "info": {
+            "type": "object"
+          },
+          "paths": {
+            "type": "object"
+          },
+          "components": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "openapi",
+          "info",
+          "paths",
+          "components"
+        ]
+      },
+      "OptionSpec": {
+        "type": "object",
+        "properties": {
+          "underlyingSymbol": {
+            "type": "string"
+          },
+          "optionType": {
+            "type": "string",
+            "enum": [
+              "call",
+              "put"
+            ]
+          },
+          "strikePrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "exerciseYear": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "exerciseMonth": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 12
+          },
+          "lastExerciseAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "underlyingSymbol",
+          "optionType",
+          "strikePrice",
+          "exerciseYear",
+          "exerciseMonth",
+          "lastExerciseAt"
+        ]
+      },
+      "OptionStrike": {
+        "type": "object",
+        "properties": {
+          "strikePrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contract"
+            }
+          },
+          "puts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contract"
+            }
+          }
+        },
+        "required": [
+          "strikePrice",
+          "calls",
+          "puts"
+        ]
+      },
+      "OptionExpiration": {
+        "type": "object",
+        "properties": {
+          "expiresAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "exerciseYear": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "exerciseMonth": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "strikes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionStrike"
+            }
+          }
+        },
+        "required": [
+          "expiresAt",
+          "exerciseYear",
+          "exerciseMonth",
+          "strikes"
+        ]
+      },
+      "OptionChain": {
+        "type": "object",
+        "properties": {
+          "underlyingSymbol": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expirations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionExpiration"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "underlyingSymbol",
+          "count",
+          "expirations",
+          "status"
+        ]
+      }
+    },
+    "responses": {
+      "Error401": {
+        "description": "网关密钥无效，或会话失效、环境不匹配。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "本机访问限制、行情或历史权限不足。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "来源、合约或快照不可用。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "会话占用、重复操作、报价失效或柜台拒绝。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "请求参数、请求体或回放报价校验不通过。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "供应商响应异常。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "行情、SDK、存储或会话暂不可用。交易结果不明时请先核对。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "读取上游超时。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "期货与期权行情网关",
+    "version": "0.6.0",
+    "description": "market-gateway 0.6.0 的独立接口快照。所有时间戳使用毫秒。仿真仅供本机原生客户端，不能含 Origin。所有示例为演示数据，不可直接用来提交交易。"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "summary": "入口",
+        "tags": [
+          "公共"
+        ],
+        "operationId": "root",
+        "description": "返回网关服务标识、健康检查和文档路径。"
+      }
+    },
+    "/health": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "summary": "健康状态与环境开关",
+        "tags": [
+          "公共"
+        ],
+        "operationId": "health",
+        "description": "ready 仅表示至少一个实时行情源在线。仿真账户应检查 state.canPlace。"
+      }
+    },
+    "/docs": {
+      "get": {
+        "parameters": [],
+        "tags": [
+          "公共"
+        ],
+        "operationId": "docs",
+        "summary": "网页接口文档",
+        "description": "浏览器中查看当前服务嵌入的接口说明。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "parameters": [],
+        "tags": [
+          "公共"
+        ],
+        "operationId": "spec",
+        "summary": "OpenAPI 定义",
+        "description": "获取当前服务内置的 OpenAPI 定义。独立导入文件额外列出了两个文档端点及详细响应模型。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAPI"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{source}/status": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "行情源状态",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "status",
+        "description": "返回单个行情源或自动组合的状态。返回根对象即状态。"
+      }
+    },
+    "/api/v1/sources/{source}/contracts": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "query",
+            "name": "exchange",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "description": "非空时 2 至 8 个字符，交易所代码或中文名"
+          },
+          {
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "description": "合约名称、代码或品种的模糊查询"
+          },
+          {
+            "in": "query",
+            "name": "product",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "description": "品种代码"
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "future",
+                "option",
+                "all"
+              ]
+            },
+            "description": "默认 future。仅指定 underlying 时默认 option。"
+          },
+          {
+            "in": "query",
+            "name": "underlying",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "期权标的，建议使用带交易所的完整代码。"
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": false,
+            "schema": {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "description": "期货交割月份或期权行权月份"
+          },
+          {
+            "in": "query",
+            "name": "favorite",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "自选标记，省略时不限制"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "default": 500
+            },
+            "description": "本次返回条数上限"
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer",
+              "default": 0
+            },
+            "description": "跳过的记录数"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contracts"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "合约查询与筛选",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "contracts",
+        "description": "按条件筛选，hasMore 为真时使用 offset 加本页条数翻页。报单原样使用返回的 symbol。"
+      }
+    },
+    "/api/v1/sources/{source}/option-chain/{symbol}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "tqsdk"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "SHFE.au2702"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionChain"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "查询期权链",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "optionChain",
+        "description": "按到期和行权价列出天勤的看涨及看跌合约。"
+      }
+    },
+    "/api/v1/sources/{source}/quotes": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "query",
+            "name": "symbols",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            },
+            "description": "英文逗号分隔，去重后 1 至 100 个名称。省略时查默认合约。",
+            "example": "fu2703,MA2703"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuotePage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "自选或批量报价",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "quotes",
+        "description": "省略 symbols 返回默认合约的可用报价，未知、重复或暂无数据的合约可能被省略。"
+      }
+    },
+    "/api/v1/sources/{source}/quotes/{symbol}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "合约代码或可唯一匹配的别名",
+            "example": "fu2703"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneQuote"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "单合约报价",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "quote",
+        "description": "指定别名或规范代码。盘中报单使用此报价的 updatedAt，来源使用查询路径中的 source。"
+      }
+    },
+    "/api/v1/sources/{source}/trades/{symbol}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "合约代码或可唯一匹配的别名",
+            "example": "fu2703"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer",
+              "default": 12
+            },
+            "description": "本次返回条数上限"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trades"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "市场成交明细",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "trades",
+        "description": "按行情增量推断的市场成交明细，按时间降序。账户自己的成交在 state.trades。"
+      }
+    },
+    "/api/v1/sources/{source}/candles/{symbol}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "合约代码或可唯一匹配的别名",
+            "example": "fu2703"
+          },
+          {
+            "in": "query",
+            "name": "period",
+            "required": false,
+            "schema": {
+              "enum": [
+                "minute1",
+                "minute5",
+                "minute15",
+                "daily"
+              ],
+              "type": "string",
+              "default": "minute1"
+            },
+            "description": "K 线周期"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer",
+              "default": 1000
+            },
+            "description": "本次返回条数上限"
+          },
+          {
+            "in": "query",
+            "name": "start",
+            "required": false,
+            "schema": {
+              "maximum": 4102444799999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "起始毫秒时间，含端点"
+          },
+          {
+            "in": "query",
+            "name": "end",
+            "required": false,
+            "schema": {
+              "maximum": 4102444799999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "结束毫秒时间，含端点。翻页使用 nextEnd。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candles"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "K 线与历史分页",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "candles",
+        "description": "含起止边界，页内升序，取最新一页。向前翻页将 nextEnd 原样传入 end。source 为实际数据来源。"
+      }
+    },
+    "/api/v1/sources/{source}/signals": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "enum": [
+                "auto",
+                "tqsdk",
+                "simnow",
+                "ctp",
+                "baocheng"
+              ],
+              "type": "string"
+            },
+            "description": "行情源标识",
+            "example": "auto"
+          },
+          {
+            "in": "query",
+            "name": "strategies",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": "可用 priceCross、volumeBreakout、maCross、breakout20，用英文逗号分隔。",
+            "example": "priceCross,maCross"
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "初次省略。后续传入上页 cursor。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Signals"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "策略监听与信号历史",
+        "tags": [
+          "行情与策略"
+        ],
+        "operationId": "signals",
+        "description": "每次订阅续期 15 秒。首批最多 2000 条静默历史，增量每页 200 条。cursorReset 为真时按 id 静默合并。"
+      }
+    },
+    "/api/v1/simulation/login": {
+      "post": {
+        "description": "使用对应环境的 OpenCTP 账号。取得令牌后轮询 state 等待合约与账户同步。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "environment": {
+                    "default": "openctp-sim",
+                    "enum": [
+                      "openctp-sim"
+                    ],
+                    "type": "string"
+                  },
+                  "password": {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true,
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[ -~]+$"
+                  },
+                  "user": {
+                    "pattern": "^[0-9]{1,15}$",
+                    "type": "string",
+                    "description": "对应环境的 OpenCTP 数字账号"
+                  }
+                },
+                "required": [
+                  "password",
+                  "user"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "user": "123456",
+                "password": "DEMO_ONLY"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "模拟会话已创建，请继续查询 state。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "盘中登录",
+        "tags": [
+          "盘中仿真"
+        ],
+        "operationId": "simulationLogin"
+      }
+    },
+    "/api/v1/simulation/state": {
+      "get": {
+        "description": "检查 phase、canPlace、instrumentCount、pendingMargin、unresolvedActions 和 warning。合约查询三次均失败后暂停报单，仍可查账户和撤单。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                },
+                "example": {
+                  "environment": "openctp-sim",
+                  "accountLabel": "••••456",
+                  "phase": "ready",
+                  "message": "OpenCTP 盘中仿真已连接",
+                  "warning": "",
+                  "generation": 1,
+                  "tradingDay": "20261224",
+                  "canPlace": true,
+                  "instrumentSource": "openctp",
+                  "instrumentCount": 850,
+                  "pendingMargin": 0,
+                  "unresolvedActions": [],
+                  "account": {
+                    "Balance": 100000,
+                    "Available": 92998,
+                    "CurrMargin": 3501,
+                    "PositionProfit": 0,
+                    "CloseProfit": 0,
+                    "Commission": 0
+                  },
+                  "positions": [
+                    {
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "long",
+                      "volume": 1,
+                      "today": 1,
+                      "yesterday": 0,
+                      "frozen": 0,
+                      "profit": 0,
+                      "margin": 3501,
+                      "speculative": true
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "id": "3:7:9",
+                      "clientId": "order-20261224-0001",
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "buy",
+                      "offset": "open",
+                      "price": 3501,
+                      "volume": 2,
+                      "filled": 1,
+                      "time": "09:31:01",
+                      "status": "partial",
+                      "message": "",
+                      "systemId": "  12345",
+                      "cancelable": true,
+                      "canceling": false
+                    }
+                  ],
+                  "trades": [
+                    {
+                      "id": "SHFE:20261224:4456:12345:0",
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "buy",
+                      "offset": "open",
+                      "price": 3501,
+                      "volume": 1,
+                      "time": "09:31:02",
+                      "date": "20261224",
+                      "ref": "9"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "盘中账户、持仓、委托与成交",
+        "tags": [
+          "盘中仿真"
+        ],
+        "operationId": "simulationState"
+      }
+    },
+    "/api/v1/simulation/orders": {
+      "post": {
+        "description": "仅限价单。pending 表示等待 OpenCTP 柜台回报。请勿自动重发。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "clientId": {
+                    "description": "同一环境、账号、交易日内每个新操作使用唯一标识。重复提交会被拒绝。",
+                    "pattern": "^[A-Za-z0-9_-]{12,64}$",
+                    "type": "string"
+                  },
+                  "generation": {
+                    "minimum": 1,
+                    "type": "integer",
+                    "description": "当前会话的 generation"
+                  },
+                  "offset": {
+                    "enum": [
+                      "open",
+                      "close",
+                      "closeToday",
+                      "closeYesterday"
+                    ],
+                    "type": "string"
+                  },
+                  "price": {
+                    "exclusiveMinimum": 0,
+                    "type": "number",
+                    "exclusiveMaximum": 10000000000,
+                    "description": "符合柜台价位和有效涨跌停的限价"
+                  },
+                  "quoteTime": {
+                    "description": "同一来源和合约返回的 updatedAt 毫秒值。切源或断线后需要重新确认。",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "side": {
+                    "enum": [
+                      "buy",
+                      "sell"
+                    ],
+                    "type": "string"
+                  },
+                  "source": {
+                    "enum": [
+                      "auto",
+                      "tqsdk",
+                      "simnow"
+                    ],
+                    "type": "string"
+                  },
+                  "symbol": {
+                    "type": "string",
+                    "pattern": "^([A-Z]+[.])?[A-Za-z]{1,4}[0-9]{3,4}$",
+                    "maxLength": 32,
+                    "description": "合约目录返回的规范 symbol"
+                  },
+                  "volume": {
+                    "maximum": 99,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "clientId",
+                  "generation",
+                  "offset",
+                  "price",
+                  "quoteTime",
+                  "side",
+                  "source",
+                  "symbol",
+                  "volume"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "clientId": "order-20261224-0001",
+                "generation": 1,
+                "source": "auto",
+                "symbol": "fu2703",
+                "side": "buy",
+                "offset": "open",
+                "volume": 2,
+                "price": 3501,
+                "quoteTime": 1798075860000
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "报单请求已发送，核对委托及成交。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "盘中限价报单",
+        "tags": [
+          "盘中仿真"
+        ],
+        "operationId": "simulationOrders"
+      }
+    },
+    "/api/v1/simulation/cancel": {
+      "post": {
+        "description": "撤单以柜台回报或后续查询为准。撤单结果未知时请核对原委托。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "clientId": {
+                    "description": "同一环境、账号、交易日内每个新操作使用唯一标识。重复提交会被拒绝。",
+                    "pattern": "^[A-Za-z0-9_-]{12,64}$",
+                    "type": "string"
+                  },
+                  "generation": {
+                    "minimum": 1,
+                    "type": "integer",
+                    "description": "当前会话的 generation"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^-?[0-9]+:-?[0-9]+:[0-9]{1,12}$",
+                    "description": "最新账户快照中可撤的 orders[].id"
+                  }
+                },
+                "required": [
+                  "clientId",
+                  "generation",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "id": "3:7:9",
+                "clientId": "cancel-20261224-0001",
+                "generation": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "撤单请求已发送，核对撤单状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "盘中撤单",
+        "tags": [
+          "盘中仿真"
+        ],
+        "operationId": "simulationCancel"
+      }
+    },
+    "/api/v1/simulation/logout": {
+      "post": {
+        "description": "退出会话不会自动撤单。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Logout"
+                },
+                "example": {
+                  "phase": "offline",
+                  "environment": "openctp-sim"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "盘中退出",
+        "tags": [
+          "盘中仿真"
+        ],
+        "operationId": "simulationLogout"
+      }
+    },
+    "/api/v1/replay/quotes": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "query",
+            "name": "symbol",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "合约代码或可唯一匹配的别名",
+            "example": "fu2703"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "独立回放行情",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayQuotes",
+        "description": "仅在本机访问，无需登录令牌。返回默认合约和额外选中的合约。回放订单使用 receivedAt。 仅本机原生客户端，不接受 Origin 头。"
+      }
+    },
+    "/api/v1/replay/login": {
+      "post": {
+        "description": "使用对应环境的 OpenCTP 账号。取得令牌后轮询 state 等待合约与账户同步。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "environment": {
+                    "enum": [
+                      "openctp-724"
+                    ],
+                    "type": "string"
+                  },
+                  "password": {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true,
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[ -~]+$"
+                  },
+                  "user": {
+                    "pattern": "^[0-9]{1,15}$",
+                    "type": "string",
+                    "description": "对应环境的 OpenCTP 数字账号"
+                  }
+                },
+                "required": [
+                  "user",
+                  "password",
+                  "environment"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "user": "654321",
+                "password": "DEMO_ONLY",
+                "environment": "openctp-724"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "模拟会话已创建，请继续查询 state。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "回放登录",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayLogin"
+      }
+    },
+    "/api/v1/replay/state": {
+      "get": {
+        "description": "检查 phase、canPlace、instrumentCount、pendingMargin、unresolvedActions 和 warning。合约查询三次均失败后暂停报单，仍可查账户和撤单。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                },
+                "example": {
+                  "environment": "openctp-724",
+                  "accountLabel": "••••321",
+                  "phase": "ready",
+                  "message": "OpenCTP 7×24 回放已连接",
+                  "warning": "",
+                  "generation": 1,
+                  "tradingDay": "20261224",
+                  "canPlace": true,
+                  "instrumentSource": "openctp",
+                  "instrumentCount": 850,
+                  "pendingMargin": 0,
+                  "unresolvedActions": [],
+                  "account": {
+                    "Balance": 100000,
+                    "Available": 92998,
+                    "CurrMargin": 3501,
+                    "PositionProfit": 0,
+                    "CloseProfit": 0,
+                    "Commission": 0
+                  },
+                  "positions": [
+                    {
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "long",
+                      "volume": 1,
+                      "today": 1,
+                      "yesterday": 0,
+                      "frozen": 0,
+                      "profit": 0,
+                      "margin": 3501,
+                      "speculative": true
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "id": "3:7:9",
+                      "clientId": "order-20261224-0001",
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "buy",
+                      "offset": "open",
+                      "price": 3501,
+                      "volume": 2,
+                      "filled": 1,
+                      "time": "09:31:01",
+                      "status": "partial",
+                      "message": "",
+                      "systemId": "  12345",
+                      "cancelable": true,
+                      "canceling": false
+                    }
+                  ],
+                  "trades": [
+                    {
+                      "id": "SHFE:20261224:4456:12345:0",
+                      "instrument": "fu2703",
+                      "exchange": "SHFE",
+                      "side": "buy",
+                      "offset": "open",
+                      "price": 3501,
+                      "volume": 1,
+                      "time": "09:31:02",
+                      "date": "20261224",
+                      "ref": "9"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "回放账户、持仓、委托与成交",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayState"
+      }
+    },
+    "/api/v1/replay/orders": {
+      "post": {
+        "description": "仅限价单。pending 表示等待 OpenCTP 柜台回报。请勿自动重发。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "clientId": {
+                    "description": "同一环境、账号、交易日内每个新操作使用唯一标识。重复提交会被拒绝。",
+                    "pattern": "^[A-Za-z0-9_-]{12,64}$",
+                    "type": "string"
+                  },
+                  "generation": {
+                    "minimum": 1,
+                    "type": "integer",
+                    "description": "当前会话的 generation"
+                  },
+                  "offset": {
+                    "enum": [
+                      "open",
+                      "close",
+                      "closeToday",
+                      "closeYesterday"
+                    ],
+                    "type": "string"
+                  },
+                  "price": {
+                    "exclusiveMinimum": 0,
+                    "type": "number",
+                    "exclusiveMaximum": 10000000000,
+                    "description": "符合柜台价位和有效涨跌停的限价"
+                  },
+                  "quoteTime": {
+                    "description": "回放报价接口返回的同一合约 receivedAt 毫秒值。有效期 30 秒，断线、回绕或涨跌停变化后需重新确认。",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "side": {
+                    "enum": [
+                      "buy",
+                      "sell"
+                    ],
+                    "type": "string"
+                  },
+                  "source": {
+                    "enum": [
+                      "openctp-724"
+                    ],
+                    "type": "string"
+                  },
+                  "symbol": {
+                    "type": "string",
+                    "pattern": "^([A-Z]+[.])?[A-Za-z]{1,4}[0-9]{3,4}$",
+                    "maxLength": 32,
+                    "description": "合约目录返回的规范 symbol"
+                  },
+                  "volume": {
+                    "maximum": 99,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "clientId",
+                  "generation",
+                  "offset",
+                  "price",
+                  "quoteTime",
+                  "side",
+                  "source",
+                  "symbol",
+                  "volume"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "clientId": "replay-20261225-0002",
+                "generation": 1,
+                "source": "openctp-724",
+                "symbol": "fu2703",
+                "side": "sell",
+                "offset": "closeToday",
+                "volume": 1,
+                "price": 3501,
+                "quoteTime": 1798167107110
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "报单请求已发送，核对委托及成交。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "回放限价报单",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayOrders"
+      }
+    },
+    "/api/v1/replay/cancel": {
+      "post": {
+        "description": "撤单以柜台回报或后续查询为准。撤单结果未知时请核对原委托。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "clientId": {
+                    "description": "同一环境、账号、交易日内每个新操作使用唯一标识。重复提交会被拒绝。",
+                    "pattern": "^[A-Za-z0-9_-]{12,64}$",
+                    "type": "string"
+                  },
+                  "generation": {
+                    "minimum": 1,
+                    "type": "integer",
+                    "description": "当前会话的 generation"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^-?[0-9]+:-?[0-9]+:[0-9]{1,12}$",
+                    "description": "最新账户快照中可撤的 orders[].id"
+                  }
+                },
+                "required": [
+                  "clientId",
+                  "generation",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "example": {
+                "id": "3:7:9",
+                "clientId": "cancel-20261224-0001",
+                "generation": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "撤单请求已发送，核对撤单状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "回放撤单",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayCancel"
+      }
+    },
+    "/api/v1/replay/logout": {
+      "post": {
+        "description": "退出会话不会自动撤单。 仅本机原生客户端，不接受 Origin 头。",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Simulation-Client",
+            "required": true,
+            "schema": {
+              "enum": [
+                "futures-terminal"
+              ],
+              "type": "string"
+            },
+            "description": "本机客户端标识",
+            "example": "futures-terminal"
+          },
+          {
+            "in": "header",
+            "name": "X-Simulation-Session",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "description": "当前环境登录时返回的 token"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Logout"
+                },
+                "example": {
+                  "phase": "offline",
+                  "environment": "openctp-724"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          }
+        },
+        "security": [
+          {
+            "gatewayKey": []
+          },
+          {}
+        ],
+        "summary": "回放退出",
+        "tags": [
+          "7×24 回放"
+        ],
+        "operationId": "replayLogout"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8767",
+      "description": "默认本机网关，可按实际端口修改"
+    }
+  ],
+  "tags": [
+    {
+      "name": "公共"
+    },
+    {
+      "name": "行情与策略"
+    },
+    {
+      "name": "盘中仿真"
+    },
+    {
+      "name": "7×24 回放"
+    }
+  ]
+}
